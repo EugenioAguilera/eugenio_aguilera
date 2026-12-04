@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lionel Messi · Lab 1 · Eugenio Aguilera Nieto</title>
+  <meta name="description" content="Lab 1: página informativa sobre Lionel Messi. Historia, récords, títulos y el Mundial 2026.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/sitio.css">
+  <link rel="stylesheet" href="lab1.css">
+</head>
+<body>
+
+  <div class="barra-sitio">
+    <a class="barra-sitio__volver" href="../../index.html">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Volver al inicio
+    </a>
+    <div class="barra-sitio__quien" style="--led: var(--led-lab1)">
+      <span><span class="barra-sitio__nombre">Eugenio Aguilera Nieto, </span>Laboratorio 1</span>
+      <span class="barra-sitio__led" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero__texto">
+      <p class="hero__previo">El 10 de Argentina</p>
+      <h1>Lionel Messi</h1>
+      <p class="hero__ficha">Lionel Andrés Messi Cuccittini nació en Rosario, Argentina, el 24 de junio de 1987. Juega como delantero en el Inter Miami de la MLS y es capitán de la Selección Argentina.</p>
+      <p>Para muchos es el mejor futbolista de la historia: ganó ocho Balones de Oro, levantó la Copa del Mundo en Qatar 2022 y suma más de 930 goles oficiales. En 2026, a los 39 años, llevó a Argentina a otra final del Mundial.</p>
+      <nav class="indice" aria-label="Secciones de la página">
+        <a href="#historia">Historia</a>
+        <a href="#records">Récords</a>
+        <a href="#titulos">Títulos</a>
+        <a href="#mundial-2026">Mundial 2026</a>
+        <a href="#etapas">Etapas</a>
+      </nav>
+    </div>
+
+    <figure class="hero__foto" data-foto>
+      <img src="img/foto-principal.jpg" alt="Lionel Messi" loading="eager" data-foto-img>
+      <svg class="camiseta" viewBox="0 0 300 320" role="img" aria-label="Camiseta albiceleste con el nombre Messi y el número 10">
+        <defs>
+          <pattern id="rayas" width="44" height="320" patternUnits="userSpaceOnUse" x="18">
+            <rect width="22" height="320" fill="#ffffff"/>
+            <rect x="22" width="22" height="320" fill="#75aadb"/>
+          </pattern>
+          <clipPath id="forma">
+            <path d="M96 22 L58 36 L8 88 L46 130 L72 110 L72 302 Q150 312 228 302 L228 110 L254 130 L292 88 L242 36 L204 22 Q150 58 96 22 Z"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#forma)">
+          <rect width="300" height="320" fill="url(#rayas)"/>
+          <path d="M96 22 Q150 58 204 22" fill="none" stroke="#1c2c5b" stroke-width="7"/>
+          <rect x="0" y="292" width="300" height="20" fill="#1c2c5b" opacity=".12"/>
+        </g>
+        <path d="M96 22 L58 36 L8 88 L46 130 L72 110 L72 302 Q150 312 228 302 L228 110 L254 130 L292 88 L242 36 L204 22 Q150 58 96 22 Z" fill="none" stroke="#1c2c5b" stroke-opacity=".25" stroke-width="2"/>
+        <text x="150" y="112" text-anchor="middle" class="camiseta__nombre">MESSI</text>
+        <text x="150" y="255" text-anchor="middle" class="camiseta__numero">10</text>
+      </svg>
+    </figure>
+  </header>
+
+  <section class="numeros" aria-label="Messi en números">
+    <div class="numero"><strong>8</strong><span>Balones de Oro, más que nadie en la historia</span></div>
+    <div class="numero"><strong>930+</strong><span>goles oficiales entre clubes y selección</span></div>
+    <div class="numero"><strong>6</strong><span>Mundiales jugados, de Alemania 2006 a 2026</span></div>
+    <div class="numero"><strong>34</strong><span>partidos en Copas del Mundo, el récord absoluto</span></div>
+  </section>
+
+  <main>
+
+    <section id="historia" class="seccion">
+      <div class="seccion__cabeza">
+        <h2>Su historia</h2>
+        <p>De las inferiores de Newell's en Rosario a Barcelona, París y Miami.</p>
+      </div>
+
+      <ol class="linea">
+        <li>
+          <span class="linea__anio">1987</span>
+          <div>
+            <h3>Nace en Rosario</h3>
+            <p>Empieza a jugar de niño en Grandoli, un club de barrio, y a los seis años entra a las inferiores de Newell's Old Boys.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2000</span>
+          <div>
+            <h3>Se muda a Barcelona con 13 años</h3>
+            <p>El club le ofrece un lugar en La Masía y se compromete a pagar su tratamiento de crecimiento. Su primer acuerdo quedó escrito en una servilleta de papel.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2004</span>
+          <div>
+            <h3>Debut con el primer equipo</h3>
+            <p>Juega su primer partido oficial con el Barcelona a los 17 años. Un año después gana el Mundial Sub-20 con Argentina y es elegido mejor jugador del torneo.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2009</span>
+          <div>
+            <h3>El año de los seis títulos</h3>
+            <p>Con Guardiola en el banco, el Barça gana todo lo que juega y Messi recibe su primer Balón de Oro. Le seguirán tres más de forma consecutiva.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2012</span>
+          <div>
+            <h3>91 goles en un año</h3>
+            <p>Rompe el récord de goles en un año natural, una marca que sigue vigente.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2021</span>
+          <div>
+            <h3>Copa América y adiós al Barça</h3>
+            <p>Gana su primer título mayor con Argentina en el Maracaná. Semanas después deja el Barcelona tras 21 años y 672 goles, y firma con el París Saint-Germain.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2022</span>
+          <div>
+            <h3>Campeón del mundo</h3>
+            <p>En Qatar, Argentina vence a Francia en la final por penales y Messi gana el Balón de Oro del torneo. Es la cima de su carrera.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2023</span>
+          <div>
+            <h3>Llega a Inter Miami</h3>
+            <p>Cambia a la MLS y en su primer mes gana la Leagues Cup, el primer trofeo en la historia del club. En octubre recibe su octavo Balón de Oro.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2025</span>
+          <div>
+            <h3>Campeón de la MLS</h3>
+            <p>Inter Miami gana su primera MLS Cup y Messi es elegido otra vez el jugador más valioso de la liga.</p>
+          </div>
+        </li>
+        <li>
+          <span class="linea__anio">2026</span>
+          <div>
+            <h3>Gol 900 y su sexto Mundial</h3>
+            <p>Llega a los 900 goles en su carrera, juega su sexto Mundial y lleva a Argentina hasta la final. Con Inter Miami gana la Campeones Cup y supera otra vez los 30 goles en una temporada.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="records" class="seccion seccion--celeste">
+      <div class="seccion__cabeza">
+        <h2>Récords que tiene hoy</h2>
+        <p>Algunas marcas que nadie más en la historia ha alcanzado.</p>
+      </div>
+      <dl class="records">
+        <div>
+          <dt>Más Balones de Oro</dt>
+          <dd>Ocho: 2009, 2010, 2011, 2012, 2015, 2019, 2021 y 2023. El siguiente en la lista tiene cinco.</dd>
+        </div>
+        <div>
+          <dt>Más partidos en Mundiales</dt>
+          <dd>34 partidos en seis ediciones, y también el jugador con más victorias en la historia del torneo.</dd>
+        </div>
+        <div>
+          <dt>Máximo asistidor de la historia</dt>
+          <dd>Superó las 400 asistencias oficiales y dejó atrás la marca histórica de Ferenc Puskás.</dd>
+        </div>
+        <div>
+          <dt>Más goles en un año</dt>
+          <dd>91 goles en 2012 entre el Barcelona y la Selección Argentina.</dd>
+        </div>
+        <div>
+          <dt>Máximo goleador del Barcelona</dt>
+          <dd>672 goles con el club catalán. En 2020 superó a Pelé como el jugador con más goles en un mismo club.</dd>
+        </div>
+        <div>
+          <dt>Máximo goleador de Argentina</dt>
+          <dd>Ningún jugador ha marcado tantos goles con la Selección Argentina.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="titulos" class="seccion">
+      <div class="seccion__cabeza">
+        <h2>Sus títulos</h2>
+        <p>Es el futbolista con más trofeos oficiales de la historia.</p>
+      </div>
+
+      <div class="titulos">
+        <article class="vitrina">
+          <h3>Selección Argentina</h3>
+          <ul>
+            <li><b>1</b> Copa del Mundo <span>2022</span></li>
+            <li><b>2</b> Copas América <span>2021, 2024</span></li>
+            <li><b>1</b> Finalissima <span>2022</span></li>
+            <li><b>1</b> Oro olímpico <span>Pekín 2008</span></li>
+            <li><b>1</b> Mundial Sub-20 <span>2005</span></li>
+          </ul>
+        </article>
+        <article class="vitrina">
+          <h3>FC Barcelona</h3>
+          <ul>
+            <li><b>4</b> Champions League <span>2006, 2009, 2011, 2015</span></li>
+            <li><b>10</b> Ligas de España</li>
+            <li><b>7</b> Copas del Rey</li>
+            <li><b>3</b> Mundiales de Clubes</li>
+          </ul>
+        </article>
+        <article class="vitrina">
+          <h3>PSG e Inter Miami</h3>
+          <ul>
+            <li><b>2</b> Ligas de Francia <span>2022, 2023</span></li>
+            <li><b>1</b> Leagues Cup <span>2023</span></li>
+            <li><b>1</b> Supporters' Shield <span>2024</span></li>
+            <li><b>1</b> MLS Cup <span>2025</span></li>
+            <li><b>1</b> Campeones Cup <span>2026</span></li>
+          </ul>
+        </article>
+        <article class="vitrina vitrina--individual">
+          <h3>Premios individuales</h3>
+          <ul>
+            <li><b>8</b> Balones de Oro</li>
+            <li><b>6</b> Botas de Oro europeas</li>
+            <li><b>2</b> Balones de Oro del Mundial <span>2014, 2022</span></li>
+            <li><b>2</b> MVP de la MLS <span>2024, 2025</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="mundial-2026" class="mundial">
+      <div class="mundial__interior">
+        <p class="mundial__previo">Estados Unidos, México y Canadá</p>
+        <h2>El Mundial 2026</h2>
+        <p class="mundial__entrada">Messi jugó su sexto Mundial, cumplió 39 años en pleno torneo y llevó a Argentina, la campeona defensora, hasta la final. Fue, muy probablemente, su último Mundial.</p>
+
+        <ol class="partidos">
+          <li><span class="partidos__fase">Debut</span><span class="partidos__marcador">Argentina 3–0 Argelia</span><span class="partidos__nota">Triplete de Messi para igualar a Miroslav Klose como máximo goleador en Mundiales.</span></li>
+          <li><span class="partidos__fase">Fecha 2</span><span class="partidos__marcador">Argentina 2–0 Austria</span><span class="partidos__nota">Doblete en Dallas. Por unas semanas quedó como goleador histórico en solitario.</span></li>
+          <li><span class="partidos__fase">Final, 19 de julio</span><span class="partidos__marcador">España 1–0 Argentina</span><span class="partidos__nota">En el MetLife Stadium, Ferran Torres anotó en tiempo extra. Messi terminó en lágrimas.</span></li>
+        </ol>
+
+        <div class="mundial__cifras">
+          <p><strong>8</strong> goles en el torneo</p>
+          <p><strong>21</strong> goles en Mundiales, solo detrás de Kylian Mbappé</p>
+          <p><strong>3</strong> finales del mundo como titular, el primero en lograrlo</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="etapas" class="seccion">
+      <div class="seccion__cabeza">
+        <h2>Sus tres etapas</h2>
+        <p>Barcelona, la Selección Argentina e Inter Miami: las camisetas que más partidos ha defendido.</p>
+      </div>
+      <div class="etapas">
+        <figure class="etapa etapa--barca" data-foto>
+          <img src="img/foto-1.jpg" alt="Messi con el Barcelona" loading="lazy" data-foto-img>
+          <div class="etapa__fondo" aria-hidden="true"><span>2004–2021</span></div>
+          <figcaption><strong>Barcelona</strong> 778 partidos y 672 goles en 17 temporadas.</figcaption>
+        </figure>
+        <figure class="etapa etapa--argentina" data-foto>
+          <img src="img/foto-2.jpg" alt="Messi con la Selección Argentina" loading="lazy" data-foto-img>
+          <div class="etapa__fondo" aria-hidden="true"><span>2005–hoy</span></div>
+          <figcaption><strong>Argentina</strong> Capitán, campeón del mundo y dos veces campeón de América.</figcaption>
+        </figure>
+        <figure class="etapa etapa--miami" data-foto>
+          <img src="img/foto-3.jpg" alt="Messi con Inter Miami" loading="lazy" data-foto-img>
+          <div class="etapa__fondo" aria-hidden="true"><span>2023–hoy</span></div>
+          <figcaption><strong>Inter Miami</strong> Cuatro trofeos con el club, incluida la primera MLS Cup.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="seccion seccion--datos">
+      <div class="seccion__cabeza">
+        <h2>Datos curiosos</h2>
+      </div>
+      <ul class="datos">
+        <li>Es zurdo y mide alrededor de 1.70 m.</li>
+        <li>Le dicen «la Pulga» desde niño, porque siempre era el más bajito de sus equipos en Rosario.</li>
+        <li>Pasó por el PSG entre 2021 y 2023: fue la única etapa de su carrera sin una temporada de 30 goles.</li>
+        <li>En 2026 marcó al menos 30 goles en una temporada de clubes por decimoquinta vez.</li>
+      </ul>
+    </section>
+
+    <section class="seccion fuentes">
+      <h2>Fuentes</h2>
+      <p>Datos consultados en diciembre de 2026.</p>
+      <ul>
+        <li><a href="https://www.mlssoccer.com/playoffs/2026/news/inter-miami-fall-short-of-mls-cup-repeat-after-round-one-exit" target="_blank" rel="noopener">MLS: Inter Miami en los playoffs 2026</a></li>
+        <li><a href="https://www.si.com/soccer/argentina-lionel-messi-let-down-world-cup-final" target="_blank" rel="noopener">Sports Illustrated: la final del Mundial 2026</a></li>
+        <li><a href="https://elgrafico.com.ar/articulo/1112/103697/vigencia-implacable-el-show-de-lionel-messi-no-se-detiene-y-la-cifra-de-los-mil-goles-asoma-en-el-horizonte" target="_blank" rel="noopener">El Gráfico: Messi y la cifra de los mil goles</a></li>
+        <li><a href="https://www.beinsports.com/en-us/soccer/mls/articles/another-30-goal-season-for-lionel-andr%C3%A9s-messi-2026-11-02" target="_blank" rel="noopener">beIN Sports: otra temporada de 30 goles</a></li>
+        <li><a href="https://www.canal26.com/deportes/2026/07/21/los-13-records-que-dejo-el-mundial-2026-messi-quedo-en-lo-mas-alto-y-varias-estrellas-hicieron-historia/" target="_blank" rel="noopener">Canal 26: los récords del Mundial 2026</a></li>
+        <li><a href="https://www.espn.com/soccer/player/_/id/45843/Lionel-Messi" target="_blank" rel="noopener">ESPN: ficha de Lionel Messi</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pie-sitio">
+    <span>Laboratorio 1: página de un personaje. Eugenio Aguilera Nieto.</span>
+    <a href="../../index.html">Volver al inicio</a>
+  </footer>
+
+  <script>
+    // Si existe la foto (img/foto-*.jpg) se muestra; si no, queda la ilustración.
+    document.querySelectorAll('[data-foto]').forEach((fig) => {
+      const img = fig.querySelector('[data-foto-img]');
+      const marcar = () => fig.classList.add(img.naturalWidth ? 'con-foto' : 'sin-foto');
+      if (img.complete) marcar();
+      else {
+        img.addEventListener('load', marcar);
+        img.addEventListener('error', () => fig.classList.add('sin-foto'));
+      }
+    });
+  </script>
+</body>
+</html>

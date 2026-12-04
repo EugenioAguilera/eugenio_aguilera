@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Parking Tec de Monterrey · Lab 3 · Eugenio Aguilera Nieto</title>
+  <meta name="description" content="Lab 3: estacionamiento inteligente del Tec de Monterrey con sensores IoT simulados en JavaScript.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/sitio.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="barra-sitio">
+    <a class="barra-sitio__volver" href="../../index.html">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Volver al inicio
+    </a>
+    <div class="barra-sitio__quien" style="--led: var(--led-lab3)">
+      <span><span class="barra-sitio__nombre">Eugenio Aguilera Nieto, </span>Laboratorio 3</span>
+      <span class="barra-sitio__led" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <header class="cabeza">
+    <div class="cabeza__senal" aria-hidden="true">P</div>
+    <div class="cabeza__texto">
+      <h1>Smart Parking Tec de Monterrey</h1>
+      <p>Cada cajón del estacionamiento tiene un sensor IoT que detecta si hay un vehículo. Los sensores son simulados con JavaScript: cambian solos cada pocos segundos y también puedes hacer clic en un cajón para cambiarlo.</p>
+    </div>
+    <div class="estado" id="estado" role="status">
+      <span class="estado__punto" aria-hidden="true"></span>
+      <span id="estado-texto">Sensores en línea</span>
+    </div>
+  </header>
+
+  <main class="tablero">
+
+    <!-- Mapa del estacionamiento -->
+    <section class="caja mapa-caja" aria-labelledby="titulo-mapa">
+      <div class="caja__cabeza">
+        <div>
+          <h2 id="titulo-mapa">Estacionamiento</h2>
+          <p>Haz clic en un cajón para cambiar su estado.</p>
+        </div>
+        <div class="controles">
+          <button type="button" class="boton" id="boton-pausa" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Pausar sensores</span>
+          </button>
+          <button type="button" class="boton boton--claro" id="boton-reiniciar">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3.2h3.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Nueva lectura de todos</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mapa-escala" id="mapa-escala">
+        <div class="mapa" id="mapa">
+          <img src="estacionamiento.jpg" alt="Foto aérea del estacionamiento del Tec de Monterrey, campus Querétaro" width="868" height="714">
+          <!-- aquí JavaScript pone los cajones -->
+          <div id="zona-cajones"></div>
+        </div>
+      </div>
+
+      <div class="leyenda">
+        <span class="item"><span class="cuadrito disponible"></span> Disponible</span>
+        <span class="item"><span class="cuadrito ocupado"></span> Ocupado</span>
+        <span class="item item--nota">Pasa el cursor sobre un cajón para ver su número.</span>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="caja dashboard" aria-labelledby="titulo-dashboard">
+      <h2 id="titulo-dashboard">Dashboard</h2>
+
+      <div class="datos">
+        <div class="dato dato--verde">
+          <p>Espacios disponibles</p>
+          <strong id="disponibles">0</strong>
+        </div>
+        <div class="dato dato--rojo">
+          <p>Espacios ocupados</p>
+          <strong id="ocupados">0</strong>
+        </div>
+        <div class="dato">
+          <p>Total de espacios</p>
+          <strong id="total">0</strong>
+        </div>
+        <div class="dato">
+          <p>Ocupación</p>
+          <strong id="porcentaje">0%</strong>
+        </div>
+      </div>
+
+      <div class="barra-ocupacion" aria-hidden="true">
+        <div class="barra-ocupacion__relleno" id="barra-ocupacion"></div>
+      </div>
+      <p class="ultima">Última lectura de sensores: <span id="ultima">--</span></p>
+
+      <h3>Ocupación por fila</h3>
+      <ul class="filas" id="filas"></ul>
+
+      <h3>Registro de sensores</h3>
+      <ol class="registro" id="registro" aria-live="polite"></ol>
+    </section>
+
+    <!-- Cómo está hecho -->
+    <section class="caja como" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Cómo está hecho</h2>
+      <div class="como__columnas">
+        <div>
+          <h3>HTML</h3>
+          <p>Estructura de la página: el mapa con la foto del estacionamiento como fondo, el dashboard y el registro de sensores.</p>
+        </div>
+        <div>
+          <h3>CSS</h3>
+          <p>Diseño de la interfaz y de los indicadores. Los cajones van en una capa girada −28° para que coincidan con las filas de la foto.</p>
+        </div>
+        <div>
+          <h3>JavaScript</h3>
+          <p>Crea los 172 cajones, les asigna un estado aleatorio, simula los sensores cada 3 segundos, responde a los clics y recalcula el dashboard en cada cambio.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie-sitio">
+    <span>Laboratorio 3: Smart Parking. Todos los datos de sensores son simulados. Eugenio Aguilera Nieto.</span>
+    <a href="../../index.html">Volver al inicio</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+/* =====================================================
+   Estilos compartidos del sitio — Eugenio Aguilera Nieto
+   TC1004B Implementación de Internet de las Cosas
+   ===================================================== */
+
+:root {
+  --tablero: #e8ebee;      /* plástico de la protoboard */
+  --agujero: #c6ccd3;      /* agujeros de la protoboard */
+  --chip: #23272e;         /* encapsulado de un circuito integrado */
+  --pin: #b7bcc4;          /* patitas metálicas */
+  --serigrafia: #e4e7eb;   /* letras impresas en el chip */
+  --riel-pos: #d2353f;     /* riel de alimentación + */
+  --riel-neg: #2e5bd8;     /* riel de alimentación − */
+  --tinta: #1d2127;
+  --tinta-suave: #4d5560;
+  --blanco: #ffffff;
+  --led-lab1: #74acdf;
+  --led-lab2: #f2a516;
+  --led-lab3: #2fbf71;
+  --led-proyecto: #9a8cf2;
+  --fuente: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--tablero);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--riel-neg);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.solo-lector {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- barra superior de las páginas internas ---------- */
+
+.barra-sitio {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .6rem clamp(1rem, 3vw, 2rem);
+  background: var(--chip);
+  color: var(--serigrafia);
+  font-size: .9375rem;
+}
+
+.barra-sitio__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .95rem .45rem .7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .15s ease;
+}
+.barra-sitio__volver:hover { background: rgba(255, 255, 255, .2); }
+.barra-sitio__volver svg { width: 1.05em; height: 1.05em; flex: none; }
+
+.barra-sitio__quien {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+  text-align: right;
+}
+.barra-sitio__quien span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.barra-sitio__led {
+  width: .6rem; height: .6rem;
+  border-radius: 50%;
+  flex: none;
+  background: var(--led, var(--led-lab3));
+  box-shadow: 0 0 0 3px rgba(255,255,255,.06), 0 0 10px var(--led, var(--led-lab3));
+}
+
+/* ---------- pie de página interno ---------- */
+
+.pie-sitio {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+  background: var(--chip);
+  color: #aab1bb;
+  font-size: .9rem;
+}
+.pie-sitio a { color: #fff; font-weight: 600; text-decoration: none; }
+.pie-sitio a:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .barra-sitio__quien .barra-sitio__nombre { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,12 @@
+Fotos opcionales del Lab 1 (Lionel Messi)
+
+Si quieres que aparezcan fotos en la página, guarda aquí imágenes JPG con
+estos nombres exactos. Si un archivo no existe, la página muestra la
+ilustración en su lugar, así que no se ve nada roto.
+
+  foto-principal.jpg  -> foto grande de la portada (cuadrada o vertical)
+  foto-1.jpg          -> etapa en el Barcelona (horizontal, 4:3)
+  foto-2.jpg          -> etapa con la Selección Argentina (horizontal, 4:3)
+  foto-3.jpg          -> etapa en Inter Miami (horizontal, 4:3)
+
+Usa fotos que tengas permiso de usar y, si es posible, anota de dónde salieron.

@@ -1,0 +1,336 @@
+/* Lab 3 · Smart Parking Tec de Monterrey
+   Azul de señal de estacionamiento, verde para libre y rojo para ocupado. */
+
+:root {
+  --senal: #1f5fbf;
+  --libre: #17a35b;
+  --ocupado: #e03e3e;
+  --asfalto: #2b2f36;
+  --fondo: #eef1f5;
+  --borde: #dde2ea;
+}
+
+body { background: var(--fondo); }
+
+h1, h2, h3 { margin: 0; }
+
+/* ---------- encabezado ---------- */
+
+.cabeza {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  align-items: center;
+}
+.cabeza__senal {
+  width: clamp(3.4rem, 6vw, 4.6rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--senal);
+  color: #fff;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 2px var(--senal), 0 8px 18px rgba(31, 95, 191, .25);
+}
+.cabeza h1 {
+  font-stretch: 118%;
+  font-variation-settings: "wdth" 118;
+  font-weight: 850;
+  font-size: clamp(1.8rem, 4.2vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.cabeza p { margin: .6rem 0 0; color: #4d5560; max-width: 50em; }
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--borde);
+  font-weight: 650;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+.estado__punto {
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: var(--libre);
+  box-shadow: 0 0 0 0 rgba(23, 163, 91, .5);
+  animation: latido 2s infinite;
+}
+.estado.pausado .estado__punto { background: #9aa2ad; animation: none; }
+@keyframes latido {
+  0% { box-shadow: 0 0 0 0 rgba(23, 163, 91, .45); }
+  70% { box-shadow: 0 0 0 9px rgba(23, 163, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(23, 163, 91, 0); }
+}
+
+/* ---------- distribución ---------- */
+
+.tablero {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.caja {
+  background: #fff;
+  border: 1.5px solid var(--borde);
+  border-radius: 20px;
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+.caja h2 {
+  font-stretch: 112%;
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+.caja h3 {
+  margin: 1.5rem 0 .6rem;
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.caja__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  margin-bottom: 1rem;
+}
+.caja__cabeza p { margin: .25rem 0 0; color: #5b6370; font-size: .97rem; }
+
+.controles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .95rem;
+  border-radius: 12px;
+  border: 0;
+  background: var(--senal);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  font-size: .93rem;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.boton:hover { background: #184d9c; }
+.boton svg { width: 1.05em; height: 1.05em; }
+.boton--claro { background: #e8eef8; color: var(--senal); }
+.boton--claro:hover { background: #d8e3f4; }
+
+/* ---------- mapa ---------- */
+
+.mapa-escala {
+  position: relative;
+  width: 100%;
+  max-width: 868px;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--asfalto);
+}
+
+.mapa {
+  position: relative;
+  width: 868px;
+  height: 714px;
+  overflow: hidden;
+  transform-origin: top left;
+}
+
+.mapa img {
+  width: 868px;
+  height: 714px;
+  max-width: none;
+  display: block;
+}
+
+/* Contenedor de los cajones, girado para que quede igual que la foto */
+#zona-cajones {
+  position: absolute;
+  left: 16px;
+  top: 322px;
+  width: 690px;
+  height: 440px;
+  transform: rotate(-28deg);
+  transform-origin: top left;
+}
+
+.cajon {
+  position: absolute;
+  width: 37px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color .25s ease;
+}
+.cajon:hover { border-color: #ffe14d; border-width: 2px; }
+.cajon:focus-visible { outline: 2px solid #ffe14d; outline-offset: 1px; border-radius: 3px; }
+
+.disponible { background-color: rgba(23, 190, 100, .68); }
+.ocupado { background-color: rgba(230, 30, 30, .68); }
+
+.cajon.cambio { animation: cambio .9s ease-out; }
+@keyframes cambio {
+  0% { box-shadow: 0 0 0 0 rgba(255, 225, 77, .95); }
+  100% { box-shadow: 0 0 0 9px rgba(255, 225, 77, 0); }
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+  margin-top: .9rem;
+  font-size: .95rem;
+}
+.leyenda .item { display: inline-flex; align-items: center; gap: .45rem; }
+.leyenda .item--nota { color: #6b7380; }
+.cuadrito {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+.cuadrito.disponible { background: var(--libre); }
+.cuadrito.ocupado { background: var(--ocupado); }
+
+/* ---------- dashboard ---------- */
+
+.dashboard { position: sticky; top: 4.5rem; }
+
+.datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .6rem;
+  margin-top: .9rem;
+}
+.dato {
+  padding: .8rem .9rem;
+  border-radius: 14px;
+  background: #f4f6f9;
+  border-left: 5px solid var(--senal);
+}
+.dato p { margin: 0; font-size: .86rem; color: #5b6370; line-height: 1.3; }
+.dato strong {
+  display: block;
+  margin-top: .2rem;
+  font-stretch: 115%;
+  font-variation-settings: "wdth" 115;
+  font-weight: 850;
+  font-size: 2rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.dato--verde { border-left-color: var(--libre); }
+.dato--verde strong { color: #0f8a4b; }
+.dato--rojo { border-left-color: var(--ocupado); }
+.dato--rojo strong { color: #c42f2f; }
+
+.barra-ocupacion {
+  margin-top: 1rem;
+  height: 12px;
+  border-radius: 999px;
+  background: #dff3e8;
+  overflow: hidden;
+}
+.barra-ocupacion__relleno {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--ocupado);
+  transition: width .4s ease;
+}
+.ultima { margin: .55rem 0 0; font-size: .88rem; color: #6b7380; }
+
+.filas { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.filas li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr 3.4rem;
+  align-items: center;
+  gap: .6rem;
+  font-size: .9rem;
+}
+.filas__nombre { font-weight: 700; }
+.filas__barra { height: 8px; border-radius: 999px; background: #dff3e8; overflow: hidden; }
+.filas__barra span { display: block; height: 100%; background: var(--ocupado); border-radius: 999px; transition: width .4s ease; }
+.filas__valor { text-align: right; color: #5b6370; font-variant-numeric: tabular-nums; }
+
+.registro {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .35rem;
+  font-size: .87rem;
+  max-height: 15.5rem;
+  overflow: hidden;
+}
+.registro li {
+  display: grid;
+  grid-template-columns: .55rem 1fr auto;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .4rem .55rem;
+  border-radius: 8px;
+  background: #f6f7f9;
+}
+.registro li::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--libre);
+  transform: translateY(-1px);
+}
+.registro li.entra::before { background: var(--ocupado); }
+.registro time { color: #8a919c; font-variant-numeric: tabular-nums; }
+
+/* ---------- cómo está hecho ---------- */
+
+.como { grid-column: 1 / -1; }
+.como__columnas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: .4rem;
+}
+.como h3 { margin-top: .8rem; color: var(--senal); }
+.como p { margin: .3rem 0 0; color: #4d5560; font-size: .98rem; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1100px) {
+  .tablero { grid-template-columns: minmax(0, 1fr); }
+  .dashboard { position: static; }
+  .datos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .cabeza { grid-template-columns: auto 1fr; align-items: start; }
+  .estado { grid-column: 1 / -1; justify-self: start; }
+  .datos { grid-template-columns: 1fr 1fr; }
+  .como__columnas { grid-template-columns: 1fr; gap: .2rem; }
+  .leyenda .item--nota { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estado__punto { animation: none; }
+}

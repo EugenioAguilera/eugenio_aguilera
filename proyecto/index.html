@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hortensín · Proyecto final · Eugenio Aguilera Nieto</title>
+  <meta name="description" content="Hortensín, la maceta que te escribe cuando tiene sed. Proyecto final de TC1004B: ESP32, riego por pulsos, MySQL y una interfaz web.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/sitio.css">
+  <link rel="stylesheet" href="proyecto.css">
+</head>
+<body>
+
+  <div class="barra-sitio">
+    <a class="barra-sitio__volver" href="../index.html">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Volver al inicio
+    </a>
+    <div class="barra-sitio__quien" style="--led: var(--led-proyecto)">
+      <span><span class="barra-sitio__nombre">Eugenio Aguilera Nieto, </span>Proyecto final</span>
+      <span class="barra-sitio__led" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- ========== portada ========== -->
+  <header class="hero">
+    <div class="hero__interior">
+      <div class="hero__texto">
+        <p class="hero__previo">Proyecto final de TC1004B Implementación de Internet de las Cosas</p>
+        <h1>Hortensín</h1>
+        <p class="hero__lema">La maceta que te escribe cuando tiene sed.</p>
+        <p class="hero__intro">Una maceta inteligente e inalámbrica para cuidar una hortensia. Mide la humedad de la tierra cada minuto, riega por pulsos cuando hace falta y te manda cartas a una página web para contarte cómo se siente.</p>
+        <div class="hero__botones">
+          <a class="boton boton--menta" href="demo/index.html">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg>
+            Probar la interfaz
+          </a>
+          <a class="boton boton--transparente" href="#presentacion">Ver la presentación</a>
+          <a class="boton boton--transparente" href="codigo/index.html">Ver el código</a>
+        </div>
+        <p class="hero__equipo">Equipo: Gabriela Estrada Guerrero, Erick Muñoz García, Armando Villicaña Gallardo y Eugenio Aguilera Nieto.</p>
+      </div>
+      <div class="hero__planta" id="planta-hero" aria-hidden="true"></div>
+    </div>
+    <nav class="indice" aria-label="Secciones del proyecto">
+      <a href="#problema">Problema</a>
+      <a href="#decision">Cómo decide</a>
+      <a href="#riego">Riego</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#base-de-datos">Base de datos</a>
+      <a href="#interfaz">Interfaz</a>
+      <a href="#presentacion">Presentación</a>
+      <a href="#codigo">Código</a>
+      <a href="#equipo">Equipo</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== problema y propuesta ========== -->
+    <section class="seccion" id="problema">
+      <div class="dos">
+        <div>
+          <h2>El problema</h2>
+          <p class="entrada">Muchas plantas en casa sufren estrés hídrico o se mueren por cosas que se pueden evitar.</p>
+          <ul class="lista-marcas">
+            <li>Se nos olvida regarlas.</li>
+            <li>Les damos agua de más o de menos por regar «al tanteo».</li>
+            <li>No hay un aviso a tiempo antes de que la tierra se seque por completo.</li>
+            <li>Después de regar, no sabemos si el agua de verdad llegó a las raíces.</li>
+          </ul>
+          <p class="pregunta">¿Cómo hacer que cuidar una planta sea preciso, autónomo y cercano?</p>
+        </div>
+        <div>
+          <h2>La propuesta</h2>
+          <p class="entrada">Hortensín combina automatización IoT con una experiencia cercana.</p>
+          <div class="pilares">
+            <article>
+              <h3>Monitoreo continuo</h3>
+              <p>Registra el estado de la planta cada minuto en una base de datos.</p>
+            </article>
+            <article>
+              <h3>Riego inteligente por pulsos</h3>
+              <p>Mide antes y después de regar para comprobar que el agua llegó a las raíces.</p>
+            </article>
+            <article>
+              <h3>Buzón de cartitas</h3>
+              <p>Te escribe mensajes claros cuando tiene sed o después de cada riego.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== simulador de decisión ========== -->
+    <section class="seccion seccion--lila" id="decision">
+      <div class="seccion__cabeza">
+        <h2>Cómo decide cuándo regar</h2>
+        <p>El sensor capacitivo convierte la humedad de la tierra en un índice de 0 a 100. Mueve la barra para ver qué hace Hortensín en cada nivel.</p>
+      </div>
+
+      <div class="simulador">
+        <div class="simulador__planta">
+          <div id="planta-sim" class="simulador__dibujo"></div>
+          <p class="simulador__valor"><output id="valor-humedad" for="humedad">25</output><span>/ 100</span></p>
+        </div>
+
+        <div class="simulador__control">
+          <label for="humedad" class="simulador__etiqueta">Humedad del suelo</label>
+          <div class="regla">
+            <input type="range" id="humedad" min="0" max="100" step="1" value="25" aria-describedby="sim-titulo">
+            <div class="regla__zonas" aria-hidden="true">
+              <span class="zona zona--critico" style="width:20%">Crítico</span>
+              <span class="zona zona--aviso" style="width:15%">Aviso</span>
+              <span class="zona zona--feliz" style="width:65%">Humedad suficiente</span>
+            </div>
+            <div class="regla__marcas" aria-hidden="true">
+              <span style="left:0">0</span>
+              <span style="left:20%">20</span>
+              <span style="left:35%">35</span>
+              <span style="left:100%">100</span>
+            </div>
+          </div>
+
+          <div class="simulador__estado" id="sim-estado">
+            <p class="simulador__chip" id="sim-chip">Con sed</p>
+            <h3 id="sim-titulo">Te escribe una carta</h3>
+            <p id="sim-texto">Si junta 3 lecturas seguidas debajo de 35, todavía no riega: te manda una carta con los botones «Darle un trago» y «Recordarme después».</p>
+          </div>
+          <p class="nota">Los umbrales de 35 (aviso) y 20 (crítico) están en <code>config.js</code> y se calibran con la tierra real de la maceta.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== riego por pulsos y diagnósticos ========== -->
+    <section class="seccion" id="riego">
+      <div class="seccion__cabeza">
+        <h2>Riego por pulsos en 4 pasos</h2>
+        <p>Cuando se activa un riego, manual o automático, el ESP32 sigue una máquina de estados.</p>
+      </div>
+      <ol class="pasos">
+        <li>
+          <h3>Solicitar</h3>
+          <p>La página guarda el pedido (caduca en 5 minutos si nadie responde) y el ESP32 lo recoge.</p>
+        </li>
+        <li>
+          <h3>Medir</h3>
+          <p>Revisa la humedad actual del suelo antes de encender la bomba.</p>
+        </li>
+        <li>
+          <h3>Regar por pulsos</h3>
+          <p>Enciende la bomba unos segundos, espera a que la tierra absorba, vuelve a medir y repite solo si hace falta.</p>
+        </li>
+        <li>
+          <h3>Comprobar</h3>
+          <p>Confirma con el sensor si el agua realmente llegó a las raíces.</p>
+        </li>
+      </ol>
+
+      <h3 class="subtitulo">Tres diagnósticos sin sensores extra</h3>
+      <p class="subtexto">Después de cada riego compara la humedad de antes y de después.</p>
+      <div class="diagnosticos">
+        <article class="diag diag--exito">
+          <p class="diag__tipo">Éxito</p>
+          <h4>«¡Ya me llegó!»</h4>
+          <p>La humedad subió como debía después de regar.</p>
+        </article>
+        <article class="diag diag--alerta">
+          <p class="diag__tipo">Alerta</p>
+          <h4>«Revisa el depósito»</h4>
+          <p>«Oí la bomba pero mi tierra sigue seca»: detecta que el tanque se quedó sin agua sin necesitar un sensor de nivel.</p>
+        </article>
+        <article class="diag diag--info">
+          <p class="diag__tipo">Informativo</p>
+          <h4>«Alguien se me adelantó»</h4>
+          <p>Cuando llegó el pedido la tierra ya estaba húmeda, así que no riega de más.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== arquitectura ========== -->
+    <section class="seccion seccion--marino" id="arquitectura">
+      <div class="seccion__cabeza">
+        <h2>Arquitectura</h2>
+        <p>Hortensín funciona sin cables a una computadora. El ESP32 habla con la API por Wi-Fi y la página web lee todo de la base de datos.</p>
+      </div>
+
+      <div class="flujo" role="img" aria-label="Diagrama: sensor de humedad, ESP32, API REST en Node.js, base de datos MySQL y página web. Las lecturas van del ESP32 a la base de datos y las órdenes de riego van de la página al ESP32.">
+        <div class="nodo">
+          <span class="nodo__titulo">Sensor de humedad</span>
+          <span class="nodo__detalle">Capacitivo v1.2</span>
+        </div>
+        <div class="flecha" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M3 8h33M30 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nodo nodo--fuerte">
+          <span class="nodo__titulo">ESP32</span>
+          <span class="nodo__detalle">Decide, riega y prende los LEDs</span>
+        </div>
+        <div class="flecha" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M4 8h32M30 3l6 5-6 5M10 3 4 8l6 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wi-Fi</span></div>
+        <div class="nodo">
+          <span class="nodo__titulo">API REST</span>
+          <span class="nodo__detalle">Node.js + Express</span>
+        </div>
+        <div class="flecha" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M4 8h32M30 3l6 5-6 5M10 3 4 8l6 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nodo">
+          <span class="nodo__titulo">MySQL</span>
+          <span class="nodo__detalle">Base de datos hortensin</span>
+        </div>
+        <div class="flecha" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M4 8h32M30 3l6 5-6 5M10 3 4 8l6 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nodo">
+          <span class="nodo__titulo">Página web</span>
+          <span class="nodo__detalle">5 vistas</span>
+        </div>
+      </div>
+
+      <div class="tres">
+        <article>
+          <h3>Wi-Fi + API</h3>
+          <p>El ESP32 manda 1 lectura por minuto a la base de datos y pregunta cada pocos segundos si alguien pidió un riego desde la web.</p>
+        </article>
+        <article>
+          <h3>Bluetooth</h3>
+          <p>Funciona como canal inalámbrico local de respaldo y para hacer diagnóstico directo.</p>
+        </article>
+        <article>
+          <h3>Autonomía ante fallos</h3>
+          <p>La decisión siempre la toma el ESP32: si se cae el Wi-Fi o se cierra la página, sigue protegiendo a la planta.</p>
+        </article>
+      </div>
+
+      <h3 class="subtitulo">Del botón a la bomba</h3>
+      <ol class="cadena">
+        <li>Presionas «Darle un trago» en la página.</li>
+        <li>La orden queda guardada en la base de datos.</li>
+        <li>El ESP32 la recoge y riega en segundos.</li>
+        <li>Los 4 LEDs y el ánimo en la web se actualizan: feliz, sedienta, regando o en espera.</li>
+      </ol>
+
+      <h3 class="subtitulo">Hardware</h3>
+      <ul class="hardware">
+        <li><strong>ESP32</strong> Procesa los datos, controla los estados del sistema y da la conexión inalámbrica.</li>
+        <li><strong>Sensor capacitivo de humedad v1.2</strong> Mide la humedad de la tierra sin oxidarse como los resistivos.</li>
+        <li><strong>Módulo relevador + mini bomba</strong> Activa el riego en intervalos cortos.</li>
+        <li><strong>4 LEDs indicadores</strong> Muestran el estado de la planta físicamente en la maceta.</li>
+      </ul>
+    </section>
+
+    <!-- ========== base de datos y API ========== -->
+    <section class="seccion" id="base-de-datos">
+      <div class="seccion__cabeza">
+        <h2>Base de datos</h2>
+        <p>MySQL guarda 1 lectura por minuto y cada evento de riego. Son 5 tablas; las flechas indican las llaves foráneas.</p>
+      </div>
+
+      <div class="tablas">
+        <article class="tabla">
+          <h3>maceta</h3>
+          <ul><li class="pk">id</li><li>nombre</li></ul>
+        </article>
+        <article class="tabla">
+          <h3>lectura</h3>
+          <ul><li class="pk">id</li><li class="fk">maceta_id → maceta</li><li>fecha_hora</li><li>humedad_suelo_indice</li><li>temperatura_c</li><li>humedad_aire_pct</li></ul>
+        </article>
+        <article class="tabla">
+          <h3>carta</h3>
+          <ul><li class="pk">id</li><li class="fk">lectura_id → lectura</li><li class="fk">dato_id → dato_curioso</li><li>tipo: aviso, automatico, resultado</li><li>mensaje</li><li>fecha_hora</li><li>leida</li></ul>
+        </article>
+        <article class="tabla">
+          <h3>riego</h3>
+          <ul><li class="pk">id</li><li class="fk">maceta_id → maceta</li><li class="fk">carta_id → carta</li><li>inicio, fin</li><li>origen: carta o automatico</li><li>humedad_antes, humedad_despues</li><li>resultado</li><li>estado: pendiente, en_curso, terminado</li></ul>
+        </article>
+        <article class="tabla">
+          <h3>dato_curioso</h3>
+          <ul><li class="pk">id</li><li>emoji</li><li>texto</li></ul>
+        </article>
+      </div>
+
+      <h3 class="subtitulo">Los 3 indicadores clave</h3>
+      <div class="tres tres--claro">
+        <article>
+          <h4>Humedad del suelo</h4>
+          <p>Cómo se comporta la humedad de la tierra frente a los niveles de aviso y de riego automático.</p>
+        </article>
+        <article>
+          <h4>Historial y frecuencia de riegos</h4>
+          <p>Cuántos riegos fueron manuales, desde una carta, y cuántos automáticos por nivel crítico.</p>
+        </article>
+        <article>
+          <h4>Efectividad de absorción</h4>
+          <p>Cuánto subió la humedad después de cada riego, para validar que el sistema funciona.</p>
+        </article>
+      </div>
+
+      <h3 class="subtitulo">Rutas de la API</h3>
+      <div class="tabla-api">
+        <table>
+          <thead>
+            <tr><th scope="col">Método</th><th scope="col">Ruta</th><th scope="col">Quién la usa</th><th scope="col">Para qué</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="metodo metodo--post">POST</span></td><td><code>/lecturas</code></td><td>ESP32</td><td>Manda una lectura del sensor</td></tr>
+            <tr><td><span class="metodo">GET</span></td><td><code>/riegos/pendiente</code></td><td>ESP32</td><td>Pregunta si alguien pidió un trago</td></tr>
+            <tr><td><span class="metodo metodo--post">POST</span></td><td><code>/riegos/resultado</code></td><td>ESP32</td><td>Reporta cómo salió un riego</td></tr>
+            <tr><td><span class="metodo">GET</span></td><td><code>/estado</code></td><td>Página</td><td>Última lectura, ánimo, carta y riego activo</td></tr>
+            <tr><td><span class="metodo">GET</span></td><td><code>/lecturas?horas=24</code></td><td>Página</td><td>Datos para las gráficas</td></tr>
+            <tr><td><span class="metodo">GET</span></td><td><code>/cartas</code></td><td>Página</td><td>Buzón de cartas</td></tr>
+            <tr><td><span class="metodo metodo--post">POST</span></td><td><code>/riegos/solicitud</code></td><td>Página</td><td>Botón «Darle un trago»</td></tr>
+            <tr><td><span class="metodo">GET</span></td><td><code>/riegos</code></td><td>Página</td><td>Historial y resumen de riegos</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== interfaz ========== -->
+    <section class="seccion seccion--lila" id="interfaz">
+      <div class="seccion__cabeza seccion__cabeza--fila">
+        <div>
+          <h2>La interfaz web</h2>
+          <p>Cinco vistas: Inicio, Monitoreo, Riego, Historial y Cartas. Aquí abajo corre en modo demo, con datos simulados en tu navegador en lugar del ESP32 y MySQL. Prueba darle un trago o leer las cartas.</p>
+        </div>
+        <a class="boton boton--marino" href="demo/index.html">Abrir la demo en pantalla completa</a>
+      </div>
+
+      <div class="navegador">
+        <div class="navegador__barra" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <p>localhost:3000</p>
+        </div>
+        <iframe src="demo/index.html" title="Demo de la interfaz de Hortensín" loading="lazy"></iframe>
+      </div>
+      <a class="navegador-movil" href="demo/index.html">
+        <img src="img/slides/slide-12.jpg" alt="Vista de Inicio de la interfaz de Hortensín" loading="lazy">
+        <span>Abrir la demo de la interfaz</span>
+      </a>
+
+      <div class="vistas">
+        <p><strong>Inicio</strong> La última carta, el botón rápido «Darle un trago» y los valores actuales.</p>
+        <p><strong>Monitoreo</strong> Gráficas de 1 hora, 6 horas, 24 horas y 7 días con las líneas de aviso y nivel crítico.</p>
+        <p><strong>Riego</strong> Los 4 pasos del riego en vivo y el resultado del último.</p>
+        <p><strong>Historial</strong> Todos los riegos con su origen, la humedad antes y después y el diagnóstico.</p>
+        <p><strong>Cartas</strong> El buzón: cartas de aviso, notas de riego automático y resultados.</p>
+      </div>
+    </section>
+
+    <!-- ========== presentación ========== -->
+    <section class="seccion" id="presentacion">
+      <div class="seccion__cabeza seccion__cabeza--fila">
+        <div>
+          <h2>Presentación final</h2>
+          <p>Las 18 diapositivas que presentamos en equipo. Haz clic en una para abrirla en el PDF.</p>
+        </div>
+        <div class="botones">
+          <a class="boton boton--marino" href="docs/Hortensin_Presentacion_final.pdf" target="_blank" rel="noopener">Abrir el PDF</a>
+          <a class="boton boton--borde" href="docs/Hortensin_Presentacion_final.pdf" download>Descargar</a>
+        </div>
+      </div>
+      <ol class="diapositivas" id="diapositivas"></ol>
+    </section>
+
+    <!-- ========== código y entregables ========== -->
+    <section class="seccion seccion--suave" id="codigo">
+      <div class="seccion__cabeza">
+        <h2>Código y entregables</h2>
+        <p>Todo lo que hicimos para el proyecto, listo para revisar o descargar.</p>
+      </div>
+      <div class="entregables">
+        <a class="entregable" href="codigo/index.html">
+          <span class="entregable__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>Explorar el código</strong>
+          <span>API, base de datos, simulador del ESP32 y las 5 pantallas, con resaltado de sintaxis.</span>
+        </a>
+        <a class="entregable" href="hortensin-codigo.zip" download>
+          <span class="entregable__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>Descargar el código (.zip)</strong>
+          <span>Incluye instrucciones para correrlo con <code>npm start</code> y el simulador del ESP32.</span>
+        </a>
+        <a class="entregable" href="https://github.com/EugenioAguilera/hortensin" target="_blank" rel="noopener">
+          <span class="entregable__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>Repositorio en GitHub</strong>
+          <span>github.com/EugenioAguilera/hortensin</span>
+        </a>
+        <a class="entregable" href="docs/Hortensin_Presentacion_final.pdf" target="_blank" rel="noopener">
+          <span class="entregable__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM12 16v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>Presentación final (PDF)</strong>
+          <span>18 diapositivas: problema, hardware, lógica de riego, interfaz, base de datos y validación.</span>
+        </a>
+        <a class="entregable" href="docs/Tarea4_Wireframes_IoT_Interface_Design.pdf" target="_blank" rel="noopener">
+          <span class="entregable__icono" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <strong>Wireframes de la interfaz (PDF)</strong>
+          <span>Entrega de IoT Interface Design. Se hizo cuando el personaje todavía se llamaba Girasolín.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== validación y equipo ========== -->
+    <section class="seccion" id="equipo">
+      <div class="dos">
+        <div>
+          <h2>Pruebas y validación</h2>
+          <ul class="validacion">
+            <li><strong>Registro continuo.</strong> Inserción estable de 1 lectura por minuto desde el ESP32 inalámbrico hacia MySQL.</li>
+            <li><strong>Detección de sed.</strong> La carta llega después de 3 lecturas seguidas debajo del umbral de aviso.</li>
+            <li><strong>Riego por pulsos y protección.</strong> Riega solo en nivel crítico y detecta el depósito vacío cuando la humedad no sube.</li>
+            <li><strong>Respuesta web.</strong> El botón «Darle un trago», el relevador y los LEDs se sincronizan en tiempo real.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Equipo</h2>
+          <ul class="equipo">
+            <li><strong>Gabriela Estrada Guerrero</strong><span>Presentó introducción, hardware, cartitas y base de datos.</span></li>
+            <li><strong>Erick Muñoz García</strong><span>Presentó planeación, riego por pulsos, sincronización y conclusión.</span></li>
+            <li><strong>Armando Villicaña Gallardo</strong><span>Presentó propuesta, niveles de decisión, interfaz web y validación.</span></li>
+            <li><strong>Eugenio Aguilera Nieto</strong><span>Presentó problemática, conectividad, diagnósticos e indicadores.</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="despedida">No dejes a tu planta en visto.</p>
+    </section>
+
+  </main>
+
+  <footer class="pie-sitio">
+    <span>Hortensín, proyecto final de TC1004B Implementación de Internet de las Cosas.</span>
+    <a href="../index.html">Volver al inicio</a>
+  </footer>
+
+  <script src="proyecto.js"></script>
+</body>
+</html>

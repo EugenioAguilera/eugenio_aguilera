@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rediseñando una experiencia digital · Lab 2 · Eugenio Aguilera Nieto</title>
+  <meta name="description" content="Lab 2: rediseño del flujo para entregar una actividad en Canvas Student. De 8 pasos a 4.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/sitio.css">
+  <style>
+    :root {
+      --accion: #3442d9;      /* color de acción del rediseño */
+      --accion-claro: #eceefe;
+      --urgente: #e5484d;
+      --pronto: #f2a516;
+      --listo: #2fa86b;
+      --papel: #f6f7fb;
+    }
+    body { background: var(--papel); }
+
+    .encabezado {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+      gap: clamp(1.5rem, 5vw, 4rem);
+      align-items: end;
+    }
+    .encabezado__previo { margin: 0 0 .6rem; font-weight: 650; color: var(--accion); }
+    .encabezado h1 {
+      margin: 0;
+      font-stretch: 122%;
+      font-variation-settings: "wdth" 122;
+      font-weight: 850;
+      font-size: clamp(2.3rem, 5.6vw, 4.4rem);
+      line-height: .98;
+      letter-spacing: -.025em;
+      max-width: 13ch;
+    }
+    .encabezado__texto { margin: 1.2rem 0 0; font-size: clamp(1.08rem, 1.6vw, 1.22rem); max-width: 36em; color: #39404c; }
+    .acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .8rem 1.25rem;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--accion);
+      transition: background .15s ease, color .15s ease;
+    }
+    .boton svg { width: 1.1em; height: 1.1em; }
+    .boton--lleno { background: var(--accion); color: #fff; }
+    .boton--lleno:hover { background: #2733b8; border-color: #2733b8; }
+    .boton--borde { color: var(--accion); background: #fff; }
+    .boton--borde:hover { background: var(--accion-claro); }
+
+    /* antes y después */
+    .cambio {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .7rem;
+    }
+    .cambio li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 1.1rem;
+      background: #fff;
+      border-radius: 16px;
+      border: 1.5px solid #e2e5ef;
+    }
+    .cambio__cifra {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .4rem;
+      font-stretch: 118%;
+      font-variation-settings: "wdth" 118;
+      font-weight: 850;
+      font-size: 1.9rem;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .cambio__cifra s { color: #a2a8b6; text-decoration-thickness: 3px; text-decoration-color: var(--urgente); }
+    .cambio__cifra svg { width: 1.1rem; height: 1.1rem; color: #a2a8b6; align-self: center; }
+    .cambio__cifra b { color: var(--accion); }
+    .cambio__que { color: #39404c; line-height: 1.35; }
+
+    /* las cuatro pantallas */
+    .bloque {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem) 0;
+    }
+    .bloque h2 {
+      margin: 0 0 .5rem;
+      font-stretch: 115%;
+      font-variation-settings: "wdth" 115;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      letter-spacing: -.015em;
+    }
+    .bloque > p { margin: 0 0 1.6rem; color: #4d5560; max-width: 44em; }
+    .pantallas {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      counter-reset: paso;
+    }
+    .pantallas li {
+      position: relative;
+      padding: 1.25rem 1.2rem 1.3rem;
+      background: #fff;
+      border-radius: 18px;
+      border: 1.5px solid #e2e5ef;
+    }
+    .pantallas__letra {
+      display: inline-grid;
+      place-items: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      background: var(--accion);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: .8rem;
+    }
+    .pantallas h3 { margin: 0 0 .35rem; font-size: 1.12rem; line-height: 1.3; }
+    .pantallas p { margin: 0; color: #4d5560; font-size: .98rem; }
+    .pantallas__problema { display: block; margin-top: .7rem; font-size: .86rem; color: #7a8190; }
+
+    /* visor del PDF */
+    .visor {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(3rem, 6vw, 4.5rem);
+    }
+    .visor__cabeza {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .visor__cabeza h2 {
+      margin: 0;
+      font-stretch: 115%;
+      font-variation-settings: "wdth" 115;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    }
+    .visor__cabeza p { margin: .3rem 0 0; color: #4d5560; }
+    .visor__marco {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #2b2f36;
+      border: 1.5px solid #d9dce6;
+      box-shadow: 0 18px 40px rgba(29, 33, 39, .12);
+    }
+    .visor__marco object,
+    .visor__marco iframe {
+      display: block;
+      width: 100%;
+      height: min(82vh, 860px);
+      border: 0;
+    }
+    .visor__movil { display: none; }
+    .visor__movil a { display: block; text-decoration: none; color: inherit; }
+    .visor__movil img { width: 100%; }
+    .visor__movil span {
+      display: block;
+      padding: .9rem 1rem;
+      background: var(--accion);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .encabezado { grid-template-columns: 1fr; align-items: start; }
+      .pantallas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .visor__marco object { display: none; }
+      .visor__movil { display: block; }
+    }
+    @media (max-width: 520px) {
+      .pantallas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="barra-sitio">
+    <a class="barra-sitio__volver" href="../../index.html">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Volver al inicio
+    </a>
+    <div class="barra-sitio__quien" style="--led: var(--led-lab2)">
+      <span><span class="barra-sitio__nombre">Eugenio Aguilera Nieto, </span>Laboratorio 2</span>
+      <span class="barra-sitio__led" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <header class="encabezado">
+    <div>
+      <p class="encabezado__previo">Diseño visual y UX/UI</p>
+      <h1>Rediseñando una experiencia digital</h1>
+      <p class="encabezado__texto">Elegí la app Canvas Student y una tarea que hago decenas de veces por semestre: encontrar una actividad y entregarla. Documenté el flujo actual, encontré dónde se atora el estudiante y propuse uno nuevo pensado para entregar a tiempo y saber con seguridad que el archivo llegó.</p>
+      <div class="acciones">
+        <a class="boton boton--lleno" href="#documento">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5z M11.5 2.5V6H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Ver el PDF completo
+        </a>
+        <a class="boton boton--borde" href="Lab2_Rediseno_Canvas_Eugenio.pdf" download>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Descargar PDF
+        </a>
+      </div>
+    </div>
+
+    <ul class="cambio" aria-label="Resultados del rediseño">
+      <li>
+        <span class="cambio__cifra"><s>8</s><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>4</b></span>
+        <span class="cambio__que">pantallas y toques para entregar</span>
+      </li>
+      <li>
+        <span class="cambio__cifra"><s>3</s><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b></span>
+        <span class="cambio__que">niveles de navegación para encontrar la tarea</span>
+      </li>
+      <li>
+        <span class="cambio__cifra"><s>2</s><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>0</b></span>
+        <span class="cambio__que">veces que hay que salir de Canvas</span>
+      </li>
+    </ul>
+  </header>
+
+  <section class="bloque" aria-labelledby="titulo-propuesta">
+    <h2 id="titulo-propuesta">La propuesta en cuatro pantallas</h2>
+    <p>Cada pantalla responde a problemas que encontré en el flujo actual (P1 a P8 en el documento). Juntas son los únicos 4 toques que necesita el estudiante.</p>
+    <ol class="pantallas">
+      <li>
+        <span class="pantallas__letra" aria-hidden="true">A</span>
+        <h3>Lo que sigue</h3>
+        <p>Al abrir la app aparecen las entregas ordenadas por urgencia, con cuenta regresiva y un botón «Entregar» en la tarjeta.</p>
+        <span class="pantallas__problema">Resuelve P1, P2 y P3</span>
+      </li>
+      <li>
+        <span class="pantallas__letra" aria-hidden="true">B</span>
+        <h3>La tarea en 10 segundos</h3>
+        <p>Los requisitos se vuelven una checklist y el botón para subir queda fijo abajo, con el formato ya elegido.</p>
+        <span class="pantallas__problema">Resuelve P2, P4, P5 y P7</span>
+      </li>
+      <li>
+        <span class="pantallas__letra" aria-hidden="true">C</span>
+        <h3>Subir sin salir de Canvas</h3>
+        <p>Sugiere el PDF más reciente con vista previa y revisa el formato, el tamaño y que no sea el borrador.</p>
+        <span class="pantallas__problema">Resuelve P5, P6 y P7</span>
+      </li>
+      <li>
+        <span class="pantallas__letra" aria-hidden="true">D</span>
+        <h3>Recibo de entrega</h3>
+        <p>Una confirmación que no desaparece: hora, archivo, número de recibo y la opción de reemplazar hasta la fecha límite.</p>
+        <span class="pantallas__problema">Resuelve P8</span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="visor" id="documento" aria-labelledby="titulo-documento">
+    <div class="visor__cabeza">
+      <div>
+        <h2 id="titulo-documento">Documento completo</h2>
+        <p>11 páginas: app seleccionada, flujo actual, análisis UX, problemas, propuesta, flujo nuevo y justificación.</p>
+      </div>
+      <a class="boton boton--borde" href="Lab2_Rediseno_Canvas_Eugenio.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4.5v11.5H16V12M11 3.5h5.5V9M16.5 3.5 9 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Abrir en otra pestaña
+      </a>
+    </div>
+    <div class="visor__marco">
+      <object data="Lab2_Rediseno_Canvas_Eugenio.pdf#view=FitH" type="application/pdf" aria-label="PDF del Laboratorio 2">
+        <div class="visor__movil" style="display:block">
+          <a href="Lab2_Rediseno_Canvas_Eugenio.pdf" target="_blank" rel="noopener">
+            <img src="portada.jpg" alt="Portada del documento: Rediseñando una experiencia digital" loading="lazy">
+            <span>Abrir el PDF</span>
+          </a>
+        </div>
+      </object>
+      <div class="visor__movil">
+        <a href="Lab2_Rediseno_Canvas_Eugenio.pdf" target="_blank" rel="noopener">
+          <img src="portada.jpg" alt="Portada del documento: Rediseñando una experiencia digital" loading="lazy">
+          <span>Abrir el PDF</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie-sitio">
+    <span>Laboratorio 2: rediseñando una experiencia digital. Eugenio Aguilera Nieto.</span>
+    <a href="../../index.html">Volver al inicio</a>
+  </footer>
+
+</body>
+</html>
